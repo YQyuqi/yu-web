@@ -284,6 +284,10 @@ function cleanForPush() {
   const f = a => (a || []).filter(x => !x.deleted || (Number(x.updatedAt) || 0) > cut);
   return { version: 1, updatedAt: now(), events: f(db.events), spends: f(db.spends), tasks: f(db.tasks) };
 }
+function canon(d) {
+  const k = a => (a || []).map(x => JSON.stringify(Object.keys(x).sort().reduce((o, key) => (o[key] = x[key], o), {}))).sort();
+  return JSON.stringify({ e: k(d.events), s: k(d.spends), t: k(d.tasks) });
+}
 let pushing = null, pending = false;
 async function syncNow(manual) {
   if (!cfg.repo || !cfg.token) {
@@ -297,16 +301,17 @@ async function syncNow(manual) {
     try {
       let { data, sha } = await ghGet();
       mergeDB(data);
-      const out = cleanForPush();
-      const txt = JSON.stringify(out);
-      try {
-        await ghPut(txt, sha);
-      } catch (e) {
-        if (e.status === 409) { // 冲突：再拉一次合并后重试
-          const again = await ghGet();
-          mergeDB(again.data);
-          await ghPut(JSON.stringify(cleanForPush()), again.sha);
-        } else throw e;
+      // 内容没变化就不提交，免得每次轮询都写一条 commit
+      if (!(data && canon(db) === canon(data))) {
+        try {
+          await ghPut(JSON.stringify(cleanForPush()), sha);
+        } catch (e) {
+          if (e.status === 409) { // 冲突：再拉一次合并后重试
+            const again = await ghGet();
+            mergeDB(again.data);
+            await ghPut(JSON.stringify(cleanForPush()), again.sha);
+          } else throw e;
+        }
       }
       cfg.lastSync = now(); saveCfg();
       localStorage.setItem(store.key, JSON.stringify(db));
@@ -329,7 +334,7 @@ function scheduleSync() {
   if (cfg.auto === false) return;
   if (!cfg.repo || !cfg.token) return;
   clearTimeout(syncTimer);
-  syncTimer = setTimeout(() => syncNow(false), 8000);
+  syncTimer = setTimeout(() => syncNow(false), 1200);
 }
 
 /* ================= 页面状态 ================= */
@@ -770,7 +775,7 @@ function esc(s) {
 function openSettings() {
   const m = modal('设置 · 多端同步', `
     <div class="mut" style="line-height:1.7">把数据存在你自己的 GitHub 私有仓库里：手机和电脑各改各的，同步时按「谁后改谁赢」合并，两边都能单独用。</div>
-    <label>仓库（owner/repo）</label><input id="c_repo" value="${esc(cfg.repo || '')}" placeholder="yourname/yu-data">
+    <label>仓库（owner/repo）</label><input id="c_repo" value="${esc(cfg.repo || 'YQyuqi/yu-data')}" placeholder="yourname/yu-data">
     <label>文件路径</label><input id="c_path" value="${esc(cfg.path || 'yu-data.json')}" placeholder="yu-data.json">
     <label>分支</label><input id="c_branch" value="${esc(cfg.branch || 'main')}" placeholder="main">
     <label>访问令牌（只需这个仓库的内容读写权限）</label><input id="c_token" type="password" value="${esc(cfg.token || '')}" placeholder="github_pat_... 或 ghp_...">
