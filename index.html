@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0E12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>屿</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --bg:#0B0E12; --card:#14181F; --card2:#1A1F27; --line:#23272F;
+  --txt:#E9EDF3; --dim:#8B939F; --dim2:#5E6673;
+  --accent:#C8FF3D; --red:#FF5C5C; --orange:#FFA53D; --blue:#4D9BFF;
+  --cyan:#3DD6C8; --purple:#A97BFF; --pink:#FF7BAE;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;line-height:1.5;}
+body{display:flex;justify-content:center;min-height:100vh}
+.wrap{width:100%;max-width:720px;padding:18px 18px 90px}
+header{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+h1{font-size:24px;margin:0;letter-spacing:1px;font-weight:800}
+.badge{font-size:11px;color:#0B0E12;background:var(--accent);border-radius:20px;padding:2px 8px;font-weight:700}
+.sub{color:var(--dim);font-size:12px;letter-spacing:.5px}
+.spacer{flex:1}
+.sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);
+  border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;cursor:pointer}
+.sync:hover{border-color:#333a45;color:var(--txt)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--dim2)}
+.dot.ok{background:var(--accent)} .dot.err{background:var(--red)} .dot.busy{background:var(--orange)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+nav button{border:0;background:transparent;color:var(--dim);font-size:13px;font-weight:600;
+  padding:9px 0;border-radius:10px;cursor:pointer;font-family:inherit;transition:.15s}
+nav button.on{background:var(--accent);color:#0B0E12}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(180deg,#171C24,#12161C)}
+.h1{font-size:26px;font-weight:800;letter-spacing:.5px;margin:6px 0 2px}
+.big{font-size:34px;font-weight:800;letter-spacing:.5px}
+.mut{color:var(--dim);font-size:12px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{height:6px;border-radius:6px;background:#20252d;overflow:hidden;margin-top:12px}
+.bar > i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .3s}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--dim);border-radius:10px;
+  padding:7px 14px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--accent);color:#0B0E12;border-color:var(--accent);font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  background:var(--accent);color:#0B0E12;border:0;border-radius:12px;padding:13px;
+  font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:10px}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:600}
+.btn.sm{padding:9px;font-size:13px;margin-top:0;width:auto;padding-left:16px;padding-right:16px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.kpi > div{background:var(--card2);border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:19px;font-weight:800;margin-top:2px}
+.kpi span{font-size:11px;color:var(--dim)}
+.sec{font-size:12px;color:var(--dim);margin:18px 0 8px;letter-spacing:.5px;display:flex;justify-content:space-between}
+.it{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:13px 14px;margin-bottom:8px;position:relative;cursor:pointer;transition:.12s}
+.it:hover{border-color:#333A45}
+.it .pl{position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0}
+.it .body{flex:1;min-width:0}
+.it .t{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .d{font-size:11.5px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick{width:26px;height:26px;border-radius:50%;border:1.6px solid #39404B;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;color:transparent;font-size:13px;transition:.15s}
+.tick:hover{border-color:var(--accent)}
+.tick.on{background:var(--accent);border-color:var(--accent);color:#0B0E12;font-weight:900}
+.done .t{color:var(--dim2);text-decoration:line-through}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:6px;margin-right:6px}
+.hidden{display:none}
+.money{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,1fr)}}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.dlg{width:100%;max-width:440px;background:#181D25;border:1px solid #2A303A;border-radius:20px;
+  padding:20px;max-height:88vh;overflow:auto}
+.dlg h3{margin:0 0 16px;font-size:17px}
+label{display:block;font-size:11.5px;color:var(--dim);margin:14px 0 6px}
+input,textarea,select{width:100%;background:#0F1319;border:1px solid #262C36;color:var(--txt);
+  border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:60px}
+.acts{display:flex;gap:10px;margin-top:20px}
+.acts button{flex:1;border:0;border-radius:12px;padding:12px;font-size:14px;font-weight:700;
+  cursor:pointer;font-family:inherit}
+.acts .ok{background:var(--accent);color:#0B0E12}
+.acts .no{background:#232A33;color:var(--txt)}
+.acts .del{background:transparent;color:var(--red);border:1px solid #3a2222;flex:0 0 64px;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px}
+.bars > div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+.bars .b{width:100%;max-width:26px;background:#2A3140;border-radius:5px 5px 0 0;min-height:3px}
+.bars .b.hi{background:var(--accent)}
+.bars .l{font-size:10px;color:var(--dim2)}
+.cat{margin-bottom:10px}
+.cat .top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+.cat .track{height:8px;background:#20252D;border-radius:8px;overflow:hidden}
+.cat .track i{display:block;height:100%;border-radius:8px}
+.empty{text-align:center;color:var(--dim2);font-size:12.5px;padding:26px 0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#20262F;
+  color:var(--txt);padding:11px 18px;border-radius:12px;font-size:13px;z-index:99;
+  border:1px solid #2E3542;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;bottom:38px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>屿</h1><span class="badge">个人版</span>
+    <span class="sub">日程 · 记账 · 统计 · 任务</span>
+    <span class="spacer"></span>
+    <div class="sync" id="syncBtn"><span class="dot" id="syncDot"></span><span id="syncTxt">本地</span></div>
+  </header>
+
+  <nav>
+    <button data-tab="schedule" class="on">日程</button>
+    <button data-tab="money">记账</button>
+    <button data-tab="stat">统计</button>
+    <button data-tab="task">任务</button>
+  </nav>
+
+  <div id="page"></div>
+</div>
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 基础工具 ================= */
+const store = {
+  key: 'yu.data.v1',
+  cfg: 'yu.cfg.v1'
+};
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const d = document.createElement(tag); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2));
+const now = () => Date.now();
+
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 1900);
+}
+const D = {
+  sod(ms) { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); },
+  som(ms) { const d = new Date(ms); d.setDate(1); d.setHours(0, 0, 0, 0); return d.getTime(); },
+  sow(ms) { const d = new Date(ms); const w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); d.setHours(0, 0, 0, 0); return d.getTime(); },
+  soy(ms) { const d = new Date(ms); d.setMonth(0, 1); d.setHours(0, 0, 0, 0); return d.getTime(); },
+  addMonth(ms, n) { const d = new Date(ms); d.setMonth(d.getMonth() + n); return d.getTime(); },
+  addDay(ms, n) { const d = new Date(ms); d.setDate(d.getDate() + n); return d.getTime(); },
+  hm(ms) { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); },
+  md(ms) { const d = new Date(ms); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; },
+  wd(ms) { return '周' + '日一二三四五六'[new Date(ms).getDay()]; },
+  input(ms) {
+    const d = new Date(ms);
+    const p = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+  },
+  fromInput(v) { return v ? new Date(v).getTime() : now(); }
+};
+const MONEY = n => '¥' + (Math.round(n * 100) / 100).toFixed(2);
+
+/* ================= 数据 ================= */
+const SPEND_CATS = ['餐饮', '交通', '办公杂费', '设备器材', '客户招待', '素材版权', '其他'];
+const CAT_COLOR = { '餐饮': '#FFA53D', '交通': '#3DD6C8', '办公杂费': '#4D9BFF', '设备器材': '#A97BFF', '客户招待': '#FF7BAE', '素材版权': '#C8FF3D', '其他': '#8B939F' };
+const TASK_TYPES = ['工作', '生活', '学习', '其他'];
+const TYPE_COLOR = { '工作': '#4D9BFF', '生活': '#3DD6C8', '学习': '#A97BFF', '其他': '#8B939F' };
+const PRIO = ['高', '中', '低'];
+const PRIO_COLOR = { '高': '#FF5C5C', '中': '#FFA53D', '低': '#5E6673' };
+const STATUS = ['待办', '进行中', '待确认', '已完成'];
+
+function blankDB() { return { events: [], spends: [], tasks: [] }; }
+function load() {
+  try { const o = JSON.parse(localStorage.getItem(store.key)); return o && o.events ? o : blankDB(); }
+  catch (e) { return blankDB(); }
+}
+let db = load();
+function save(push) {
+  localStorage.setItem(store.key, JSON.stringify(db));
+  if (push !== false) scheduleSync();
+}
+let cfg = JSON.parse(localStorage.getItem(store.cfg) || '{}');
+function saveCfg() { localStorage.setItem(store.cfg, JSON.stringify(cfg)); }
+
+/* 分类猜测 */
+function guessCat(merchant, note) {
+  const s = (merchant || '') + ' ' + (note || '');
+  const rules = [
+    ['餐饮', /餐|饭|面|粉|馄饨|饺子|烧烤|火锅|奶茶|咖啡|星巴克|瑞幸|麦当劳|肯德基|KFC|外卖|饿了么|美团|米线|包子|烧烤|茶|饮料|超市食品|水果/],
+    ['交通', /滴滴|打车|出租|地铁|公交|高铁|火车|机票|航空|加油|停车|高速|ETC|共享单车|哈啰|青桔/],
+    ['办公杂费', /打印|复印|文具|快递|顺丰|京东|淘宝|办公|耗材|云盘|会员|软件|订阅|网费|话费|流量/],
+    ['设备器材', /硬盘|显卡|内存|相机|镜头|麦克风|显示器|电脑|苹果|Apple|京东自营|数码|电池|SD卡|NAS|主机/],
+    ['客户招待', /招待|请客|宴|酒|KTV|餐叙|礼|烟/],
+    ['素材版权', /版权|素材|字体|音乐|图库|视觉中国|Shutterstock|Envato|音效|模板/]
+  ];
+  for (const [c, re] of rules) if (re.test(s)) return c;
+  return '其他';
+}
+function guessType(title) {
+  const s = title || '';
+  if (/剪|视频|客户|方案|会议|汇报|片|脚本|分镜|拍摄|甲方|对账|发票|合同|项目|上线/.test(s)) return '工作';
+  if (/学|读|课|复习|背|练|听|看|笔记|考试|教程/.test(s)) return '学习';
+  if (/取|买|缴|打扫|挂号|健身|跑|洗|做饭|体检|快递|还款|交费|陪|医院/.test(s)) return '生活';
+  return '其他';
+}
+
+/* ================= 同步（GitHub 私有仓库当后端） ================= */
+let syncState = 'idle'; // idle|busy|ok|err
+function setSync(s, txt) {
+  syncState = s;
+  const dot = $('#syncDot'), t = $('#syncTxt');
+  if (!dot) return;
+  dot.className = 'dot ' + (s === 'ok' ? 'ok' : s === 'err' ? 'err' : s === 'busy' ? 'busy' : '');
+  t.textContent = txt || (s === 'ok' ? '已同步' : s === 'err' ? '同步失败' : '本地');
+}
+const b64 = {
+  enc(str) {
+    const bytes = new TextEncoder().encode(str); let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  },
+  dec(b) {
+    const bin = atob((b || '').replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+};
+function ghUrl() {
+  const path = cfg.path || 'yu-data.json';
+  return 'https://api.github.com/repos/' + cfg.repo + '/contents/' + path;
+}
+function ghHeaders() {
+  return {
+    'Authorization': 'Bearer ' + cfg.token,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+}
+async function ghGet() {
+  const r = await fetch(ghUrl() + '?ref=' + (cfg.branch || 'main') + '&t=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' });
+  if (r.status === 404) return { data: null, sha: null };
+  if (!r.ok) throw new Error('读取失败 ' + r.status + (r.status === 401 ? '（token 无效）' : r.status === 403 ? '（限流或权限不足）' : ''));
+  const j = await r.json();
+  let data = null;
+  try { data = JSON.parse(b64.dec(j.content)); } catch (e) { data = null; }
+  return { data, sha: j.sha };
+}
+async function ghPut(contentStr, sha) {
+  const body = { message: '屿 数据同步 ' + new Date().toLocaleString('zh-CN'), content: b64.enc(contentStr), branch: cfg.branch || 'main' };
+  if (sha) body.sha = sha;
+  const r = await fetch(ghUrl(), { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body) });
+  if (!r.ok) {
+    const txt = await r.text();
+    const err = new Error('写入失败 ' + r.status + ' ' + txt.slice(0, 160));
+    err.status = r.status;
+    throw err;
+  }
+  return r.json();
+}
+function mergeList(local, remote) {
+  const map = new Map();
+  (local || []).forEach(x => map.set(x.id, x));
+  (remote || []).forEach(r => {
+    if (!r || !r.id) return;
+    const l = map.get(r.id);
+    if (!l || (Number(r.updatedAt) || 0) > (Number(l.updatedAt) || 0)) map.set(r.id, r);
+  });
+  return [...map.values()];
+}
+function mergeDB(remote) {
+  if (!remote) return;
+  db.events = mergeList(db.events, remote.events);
+  db.spends = mergeList(db.spends, remote.spends);
+  db.tasks = mergeList(db.tasks, remote.tasks);
+}
+function cleanForPush() {
+  const cut = now() - 30 * 864e5;
+  const f = a => (a || []).filter(x => !x.deleted || (Number(x.updatedAt) || 0) > cut);
+  return { version: 1, updatedAt: now(), events: f(db.events), spends: f(db.spends), tasks: f(db.tasks) };
+}
+let pushing = null, pending = false;
+async function syncNow(manual) {
+  if (!cfg.repo || !cfg.token) {
+    if (manual) openSettings();
+    setSync('idle', '本地');
+    return;
+  }
+  if (pushing) { pending = true; return pushing; }
+  setSync('busy', '同步中');
+  pushing = (async () => {
+    try {
+      let { data, sha } = await ghGet();
+      mergeDB(data);
+      const out = cleanForPush();
+      const txt = JSON.stringify(out);
+      try {
+        await ghPut(txt, sha);
+      } catch (e) {
+        if (e.status === 409) { // 冲突：再拉一次合并后重试
+          const again = await ghGet();
+          mergeDB(again.data);
+          await ghPut(JSON.stringify(cleanForPush()), again.sha);
+        } else throw e;
+      }
+      cfg.lastSync = now(); saveCfg();
+      localStorage.setItem(store.key, JSON.stringify(db));
+      setSync('ok', '已同步 ' + D.hm(cfg.lastSync));
+      render();
+      if (manual) toast('已同步');
+    } catch (e) {
+      console.warn(e);
+      setSync('err', '同步失败');
+      if (manual) toast(String(e.message || e));
+    } finally {
+      pushing = null;
+      if (pending) { pending = false; setTimeout(() => syncNow(false), 800); }
+    }
+  })();
+  return pushing;
+}
+let syncTimer = null;
+function scheduleSync() {
+  if (cfg.auto === false) return;
+  if (!cfg.repo || !cfg.token) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => syncNow(false), 8000);
+}
+
+/* ================= 页面状态 ================= */
+let tab = 'schedule';
+let statRange = 'month';
+let taskFilter = '全部';
+let showDone = true;
+
+function render() {
+  const p = $('#page');
+  p.innerHTML = '';
+  if (tab === 'schedule') p.appendChild(viewSchedule());
+  if (tab === 'money') p.appendChild(viewMoney());
+  if (tab === 'stat') p.appendChild(viewStat());
+  if (tab === 'task') p.appendChild(viewTask());
+}
+
+/* ---------- 日程 ---------- */
+function liveEvents(f) { return (f || db.events).filter(e => !e.deleted); }
+function viewSchedule() {
+  const root = el('div');
+  const t0 = D.sod(now()), t1 = D.addDay(t0, 1);
+  const ev = liveEvents().slice().sort((a, b) => a.time - b.time);
+  const today = ev.filter(e => e.time >= t0 && e.time < t1);
+  const todayDone = today.filter(e => e.done).length;
+
+  const hero = el('div', 'card hero');
+  hero.innerHTML = `<div class="mut">今天 ${D.md(t0)} ${D.wd(t0)}</div>
+    <div class="h1">今天 ${today.length} 件事</div>
+    <div class="row" style="justify-content:space-between;margin-top:4px">
+      <span class="mut">已完成 ${todayDone} / ${today.length}</span>
+      <span class="mut">${today.length ? Math.round(todayDone / today.length * 100) : 0}%</span>
+    </div>
+    <div class="bar"><i style="width:${today.length ? (todayDone / today.length * 100) : 0}%"></i></div>`;
+  root.appendChild(hero);
+
+  const add = el('button', 'btn', '＋ 新建日程');
+  add.onclick = () => openEvent(null);
+  root.appendChild(add);
+
+  const groups = [
+    ['已过期', ev.filter(e => e.time < t0 && !e.done)],
+    ['今天', today.filter(e => !e.done)],
+    ['接下来', ev.filter(e => e.time >= t1 && !e.done)],
+    ['已完成', ev.filter(e => e.done)]
+  ];
+  groups.forEach(([name, list], idx) => {
+    if (!list.length) return;
+    const head = el('div', 'sec');
+    head.innerHTML = `<span>${name} · ${list.length}</span>${name === '已完成' ? `<span id="fold" style="cursor:pointer">${showDone ? '收起' : '展开'}</span>` : ''}`;
+    root.appendChild(head);
+    if (name === '已完成' && !showDone) return;
+    list.forEach(e => root.appendChild(eventItem(e)));
+  });
+  if (!ev.length) root.appendChild(el('div', 'empty', '还没有日程。<br>点上面按钮加一条，手机端也会同步过来。'));
+  const fold = $('#fold', root); if (fold) fold.onclick = () => { showDone = !showDone; render(); };
+  return root;
+}
+function eventItem(e) {
+  const it = el('div', 'it' + (e.done ? ' done' : ''));
+  const t0 = D.sod(now());
+  let when = D.md(e.time) + ' ' + D.wd(e.time) + ' ' + D.hm(e.time);
+  if (e.time >= t0 && e.time < D.addDay(t0, 1)) when = '今天 ' + D.hm(e.time);
+  else if (e.time >= D.addDay(t0, 1) && e.time < D.addDay(t0, 2)) when = '明天 ' + D.hm(e.time);
+  const overdue = e.time < now() && !e.done;
+  it.innerHTML = `<div class="pl" style="background:${e.done ? '#3A414C' : overdue ? '#FF5C5C' : '#C8FF3D'}"></div>
+    <div class="body"><div class="t">${esc(e.title)}</div>
+    <div class="d" ${overdue ? 'style="color:#FF5C5C"' : ''}>${when}${e.note ? ' · ' + esc(e.note) : ''}</div></div>
+    <div class="tick ${e.done ? 'on' : ''}">✓</div>`;
+  $('.tick', it).onclick = ev => {
+    ev.stopPropagation();
+    e.done = e.done ? 0 : 1; e.updatedAt = now(); save(); render();
+    toast(e.done ? '已完成' : '已恢复');
+  };
+  it.onclick = () => openEvent(e);
+  return it;
+}
+function openEvent(e) {
+  const isNew = !e;
+  const v = e || { id: uid(), title: '', time: now() + 3600e3, note: '', done: 0 };
+  const m = modal(isNew ? '新建日程' : '编辑日程', `
+    <label>事项</label><input id="f_title" value="${esc(v.title)}" placeholder="项目周会">
+    <label>时间</label><input id="f_time" type="datetime-local" value="${D.input(v.time)}">
+    <label>备注</label><textarea id="f_note" placeholder="备注（选填）">${esc(v.note || '')}</textarea>`,
+    { del: !isNew, onOk: () => {
+      const title = $('#f_title').value.trim();
+      if (!title) { toast('写点内容'); return false; }
+      v.title = title; v.time = D.fromInput($('#f_time').value); v.note = $('#f_note').value.trim();
+      v.updatedAt = now();
+      if (isNew) db.events.push(v);
+      save(); m.close(); render(); toast(isNew ? '已添加' : '已保存');
+    }, onDel: () => { v.deleted = true; v.updatedAt = now(); save(); m.close(); render(); toast('已删除'); } });
+  setTimeout(() => $('#f_title').focus(), 50);
+}
+
+/* ---------- 记账 ---------- */
+function liveSpends() { return db.spends.filter(s => !s.deleted); }
+function viewMoney() {
+  const root = el('div');
+  const som = D.som(now()), eom = D.addMonth(som, 1), t0 = D.sod(now());
+  const month = liveSpends().filter(s => s.time >= som && s.time < eom);
+  const sum = month.reduce((a, b) => a + b.amount, 0);
+  const todaySum = liveSpends().filter(s => s.time >= t0).reduce((a, b) => a + b.amount, 0);
+
+  const hero = el('div', 'card hero');
+  hero.innerHTML = `<div class="mut">本月支出 · ${month.length} 笔</div>
+    <div class="big">${MONEY(sum)}</div>
+    <div class="between" style="margin-top:6px"><span class="mut">今天 ${MONEY(todaySum)}</span>
+    <span class="mut">日均 ${MONEY(sum / Math.max(1, Math.ceil((now() - som) / 864e5)))}</span></div>`;
+  root.appendChild(hero);
+
+  const bar = el('div', 'row');
+  const b1 = el('button', 'btn', '＋ 记一笔'); b1.onclick = () => openSpend(null);
+  const b2 = el('button', 'btn ghost', '统计 ›'); b2.style.marginLeft = '10px'; b2.style.width = '96px';
+  b2.onclick = () => { tab = 'stat'; document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.tab === 'stat')); render(); };
+  bar.appendChild(b1); bar.appendChild(b2);
+  const bw = el('div'); bw.appendChild(bar); root.appendChild(bw);
+
+  // 按天分组
+  const all = liveSpends().slice().sort((a, b) => b.time - a.time);
+  const days = new Map();
+  all.forEach(s => { const k = D.sod(s.time); if (!days.has(k)) days.set(k, []); days.get(k).push(s); });
+  if (!all.length) root.appendChild(el('div', 'empty', '还没有账目。<br>记一笔，或者手机上开启读屏自动记账。'));
+  [...days.keys()].sort((a, b) => b - a).forEach(k => {
+    const list = days.get(k), total = list.reduce((a, b) => a + b.amount, 0);
+    const head = el('div', 'sec');
+    head.innerHTML = `<span>${D.md(k)} ${D.wd(k)}</span><span>${MONEY(total)}</span>`;
+    root.appendChild(head);
+    list.forEach(s => {
+      const it = el('div', 'it');
+      const c = CAT_COLOR[s.category] || '#8B939F';
+      it.innerHTML = `<div class="pl" style="background:${c}"></div>
+        <div class="body"><div class="t">${esc(s.merchant || '未填商户')}</div>
+        <div class="d">${D.hm(s.time)} · ${esc(s.category || '其他')}${s.note ? ' · ' + esc(s.note) : ''}</div></div>
+        <div class="money">${MONEY(s.amount)}</div>`;
+      it.onclick = () => openSpend(s);
+      root.appendChild(it);
+    });
+  });
+  return root;
+}
+function openSpend(s) {
+  const isNew = !s;
+  const v = s || { id: uid(), amount: 0, merchant: '', category: '', time: now(), source: 'web', note: '' };
+  let cat = v.category || '其他';
+  const m = modal(isNew ? '记一笔' : '编辑账目', `
+    <label>金额</label><input id="f_amt" type="number" step="0.01" inputmode="decimal" value="${v.amount || ''}" placeholder="0.00">
+    <label>商户</label><input id="f_mer" value="${esc(v.merchant || '')}" placeholder="星巴克 / 滴滴 / 剪映会员">
+    <label>分类（会自动猜，可点改）</label>
+    <div class="chips" id="f_cats">${SPEND_CATS.map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${c}">${c}</button>`).join('')}</div>
+    <label>时间</label><input id="f_time" type="datetime-local" value="${D.input(v.time)}">
+    <label>备注</label><input id="f_note" value="${esc(v.note || '')}" placeholder="选填">`,
+    { del: !isNew, onOpen: () => {
+      $('#f_mer').oninput = () => {
+        if (!$('#f_mer').dataset.touched) {
+          cat = guessCat($('#f_mer').value, $('#f_note').value);
+          [...$('#f_cats').children].forEach(x => x.classList.toggle('on', x.dataset.c === cat));
+        }
+      };
+      $('#f_cats').onclick = ev => {
+        const b = ev.target.closest('.chip'); if (!b) return;
+        $('#f_mer').dataset.touched = '1'; cat = b.dataset.c;
+        [...$('#f_cats').children].forEach(x => x.classList.toggle('on', x === b));
+      };
+    }, onOk: () => {
+      const amt = parseFloat($('#f_amt').value);
+      if (!(amt > 0)) { toast('金额要大于 0'); return false; }
+      v.amount = Math.round(amt * 100) / 100;
+      v.merchant = $('#f_mer').value.trim();
+      v.category = cat;
+      v.time = D.fromInput($('#f_time').value);
+      v.note = $('#f_note').value.trim();
+      v.updatedAt = now();
+      if (isNew) db.spends.push(v);
+      save(); m.close(); render(); toast(isNew ? '已记 ' + MONEY(v.amount) : '已保存');
+    }, onDel: () => { v.deleted = true; v.updatedAt = now(); save(); m.close(); render(); toast('已删除'); } });
+  setTimeout(() => $('#f_amt').focus(), 50);
+}
+
+/* ---------- 统计 ---------- */
+function rangeStart(r) {
+  if (r === 'week') return D.sow(now());
+  if (r === 'month') return D.som(now());
+  if (r === '3m') return D.addMonth(D.som(now()), -2);
+  if (r === 'year') return D.soy(now());
+  return 0;
+}
+function viewStat() {
+  const root = el('div');
+  const start = rangeStart(statRange);
+  const list = liveSpends().filter(s => s.time >= start);
+  const total = list.reduce((a, b) => a + b.amount, 0);
+  const days = Math.max(1, Math.ceil((now() - (start || (list.length ? Math.min(...list.map(s => s.time)) : now()))) / 864e5));
+
+  const hero = el('div', 'card hero');
+  hero.innerHTML = `<div class="mut">${({ week: '本周', month: '本月', '3m': '近 3 个月', year: '今年', all: '全部' })[statRange]}支出 · ${list.length} 笔</div>
+    <div class="big">${MONEY(total)}</div>
+    <div class="mut">日均 ${MONEY(total / days)}</div>`;
+  root.appendChild(hero);
+
+  const chips = el('div', 'chips');
+  [['week', '本周'], ['month', '本月'], ['3m', '近3月'], ['year', '今年'], ['all', '全部']].forEach(([k, n]) => {
+    const b = el('button', 'chip' + (statRange === k ? ' on' : ''), n);
+    b.onclick = () => { statRange = k; render(); };
+    chips.appendChild(b);
+  });
+  const cw = el('div', 'card'); cw.appendChild(chips); root.appendChild(cw);
+
+  const kpi = el('div', 'card');
+  const avg = list.length ? total / list.length : 0;
+  const max = list.reduce((a, b) => Math.max(a, b.amount), 0);
+  kpi.innerHTML = `<div class="mut">关键指标</div><div class="kpi" style="grid-template-columns:repeat(3,1fr)">
+    <div><span>单笔均值</span><b>${MONEY(avg)}</b></div>
+    <div><span>最大单笔</span><b>${MONEY(max)}</b></div>
+    <div><span>日均</span><b>${MONEY(total / days)}</b></div></div>`;
+  root.appendChild(kpi);
+
+  // 分类占比
+  const byCat = {};
+  list.forEach(s => { byCat[s.category || '其他'] = (byCat[s.category || '其他'] || 0) + s.amount; });
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+  const cc = el('div', 'card');
+  cc.innerHTML = `<div class="mut" style="margin-bottom:14px">花在哪</div>` +
+    (cats.length ? cats.map(([c, v]) => `<div class="cat"><div class="top"><span>${c}</span>
+      <span class="mut">${Math.round(v / total * 100)}% · ${MONEY(v)}</span></div>
+      <div class="track"><i style="width:${v / total * 100}%;background:${CAT_COLOR[c] || '#8B939F'}"></i></div></div>`).join('')
+      : '<div class="empty">这个区间没有账目</div>');
+  root.appendChild(cc);
+
+  // 双图
+  const g = el('div', 'grid2');
+  g.appendChild(monthChart());
+  g.appendChild(dayChart());
+  root.appendChild(g);
+
+  // Top 商户 + 最大几笔
+  const g2 = el('div', 'grid2');
+  const byMer = {};
+  list.forEach(s => { const k = s.merchant || '未填商户'; if (!byMer[k]) byMer[k] = { n: 0, v: 0 }; byMer[k].n++; byMer[k].v += s.amount; });
+  const tops = Object.entries(byMer).sort((a, b) => b[1].v - a[1].v).slice(0, 5);
+  const tc = el('div', 'card');
+  tc.innerHTML = `<div class="mut" style="margin-bottom:12px">花得最多的地儿</div>` +
+    (tops.length ? tops.map(([k, o], i) => `<div class="between" style="padding:7px 0;border-bottom:1px solid #1D222A">
+      <span style="font-size:13px"><span style="color:#5E6673;margin-right:8px">${i + 1}</span>${esc(k)}</span>
+      <span class="mut">${o.n} 次 · ${MONEY(o.v)}</span></div>`).join('')
+      : '<div class="empty">暂无</div>');
+  g2.appendChild(tc);
+
+  const bigs = list.slice().sort((a, b) => b.amount - a.amount).slice(0, 5);
+  const bc = el('div', 'card');
+  bc.innerHTML = `<div class="mut" style="margin-bottom:12px">最大的几笔</div>` +
+    (bigs.length ? bigs.map(s => `<div class="between" style="padding:7px 0;border-bottom:1px solid #1D222A">
+      <span style="font-size:13px">${esc(s.merchant || '未填商户')}<span class="mut" style="margin-left:8px">${D.md(s.time)}</span></span>
+      <span class="money">${MONEY(s.amount)}</span></div>`).join('')
+      : '<div class="empty">暂无</div>');
+  g2.appendChild(bc);
+  root.appendChild(g2);
+  return root;
+}
+function monthChart() {
+  const card = el('div', 'card');
+  const arr = [];
+  for (let i = 5; i >= 0; i--) {
+    const s = D.addMonth(D.som(now()), -i), e = D.addMonth(s, 1);
+    const v = liveSpends().filter(x => x.time >= s && x.time < e).reduce((a, b) => a + b.amount, 0);
+    arr.push({ label: (new Date(s).getMonth() + 1) + '月', v });
+  }
+  const max = Math.max(1, ...arr.map(a => a.v));
+  card.innerHTML = `<div class="between"><span class="mut">近 6 个月</span>
+    <span class="mut">合计 ${MONEY(arr.reduce((a, b) => a + b.v, 0))}</span></div>
+    <div class="bars">${arr.map((a, i) => `<div><div class="b ${i === arr.length - 1 ? 'hi' : ''}" style="height:${Math.max(3, a.v / max * 100)}%" title="${MONEY(a.v)}"></div><div class="l">${a.label}</div></div>`).join('')}</div>`;
+  return card;
+}
+function dayChart() {
+  const card = el('div', 'card');
+  const arr = [];
+  for (let i = 6; i >= 0; i--) {
+    const s = D.addDay(D.sod(now()), -i), e = D.addDay(s, 1);
+    const v = liveSpends().filter(x => x.time >= s && x.time < e).reduce((a, b) => a + b.amount, 0);
+    arr.push({ label: D.wd(s).slice(1), v });
+  }
+  const max = Math.max(1, ...arr.map(a => a.v));
+  card.innerHTML = `<div class="between"><span class="mut">近 7 天</span>
+    <span class="mut">合计 ${MONEY(arr.reduce((a, b) => a + b.v, 0))}</span></div>
+    <div class="bars">${arr.map((a, i) => `<div><div class="b ${i === arr.length - 1 ? 'hi' : ''}" style="height:${Math.max(3, a.v / max * 100)}%" title="${MONEY(a.v)}"></div><div class="l">${a.label}</div></div>`).join('')}</div>`;
+  return card;
+}
+
+/* ---------- 任务 ---------- */
+function liveTasks() { return db.tasks.filter(t => !t.deleted); }
+function viewTask() {
+  const root = el('div');
+  const all = liveTasks();
+  const t0 = D.sod(now()), t1 = D.addDay(t0, 1);
+  const doing = all.filter(t => t.status === 1).length;
+  const todayDue = all.filter(t => t.status < 3 && t.due >= now() && t.due < t1).length;
+  const overdue = all.filter(t => t.status < 3 && t.due < now()).length;
+  const done = all.filter(t => t.status === 3).length;
+
+  const hero = el('div', 'card hero');
+  hero.innerHTML = `<div class="mut">全部任务</div><div class="h1">${all.filter(t => t.status < 3).length} 件待办</div>
+    <div class="kpi">
+      <div><span>进行中</span><b style="color:#4D9BFF">${doing}</b></div>
+      <div><span>今天到期</span><b style="color:#C8FF3D">${todayDue}</b></div>
+      <div><span>逾期</span><b style="color:#FF5C5C">${overdue}</b></div>
+      <div><span>已完成</span><b style="color:#3DD6C8">${done}</b></div>
+    </div>`;
+  root.appendChild(hero);
+
+  const chips = el('div', 'chips');
+  ['全部', ...TASK_TYPES].forEach(k => {
+    const b = el('button', 'chip' + (taskFilter === k ? ' on' : ''), k);
+    b.onclick = () => { taskFilter = k; render(); };
+    chips.appendChild(b);
+  });
+  root.appendChild(chips);
+
+  const bar = el('div', 'row'); bar.style.marginTop = '10px';
+  const b1 = el('button', 'btn', '＋ 新建任务'); b1.onclick = () => openTask(null); b1.style.marginTop = '0';
+  const b2 = el('button', 'btn ghost', '⇩ 粘贴导入'); b2.style.margin = '0 0 0 10px'; b2.onclick = openImport;
+  bar.appendChild(b1); bar.appendChild(b2); root.appendChild(bar);
+
+  let list = all.filter(t => taskFilter === '全部' || TASK_TYPES[t.type || 0] === taskFilter);
+  const gs = [
+    ['逾期', list.filter(t => t.status < 3 && t.due < now())],
+    ['今天', list.filter(t => t.status < 3 && t.due >= now() && t.due < t1)],
+    ['接下来', list.filter(t => t.status < 3 && t.due >= t1)],
+    ['已完成', list.filter(t => t.status === 3)]
+  ];
+  gs.forEach(([n, arr]) => {
+    if (!arr.length) return;
+    const h = el('div', 'sec'); h.innerHTML = `<span>${n} · ${arr.length}</span>`;
+    root.appendChild(h);
+    arr.slice().sort((a, b) => a.due - b.due).forEach(t => root.appendChild(taskItem(t)));
+  });
+  if (!list.length) root.appendChild(el('div', 'empty', '这里空着。<br>新建一条，或从手机派过来的任务同步过来。'));
+  return root;
+}
+function taskItem(t) {
+  const it = el('div', 'it' + (t.status === 3 ? ' done' : ''));
+  const pc = PRIO_COLOR[PRIO[t.priority || 1]];
+  const tc = TYPE_COLOR[TASK_TYPES[t.type || 0]];
+  const isOver = t.status < 3 && t.due < now();
+  it.innerHTML = `<div class="pl" style="background:${pc}"></div>
+    <div class="body">
+      <div class="t">${esc(t.title)}</div>
+      <div style="margin:5px 0 3px">
+        <span class="tag" style="background:${tc}22;color:${tc}">${TASK_TYPES[t.type || 0]}</span>
+        ${(t.priority || 1) === 0 ? '<span class="tag" style="background:#FF5C5C22;color:#FF5C5C">重要</span>' : ''}
+        ${isOver ? '<span class="tag" style="background:#FF5C5C22;color:#FF5C5C">逾期</span>' : ''}
+        ${t.status === 1 ? '<span class="tag" style="background:#4D9BFF22;color:#4D9BFF">进行中</span>' : ''}
+      </div>
+      <div class="d" ${isOver ? 'style="color:#FF5C5C"' : ''}>截止 ${dueLabel(t.due)}${t.project ? ' · ' + esc(t.project) : ''}</div>
+    </div>
+    <div class="tick ${t.status === 3 ? 'on' : ''}">✓</div>`;
+  $('.tick', it).onclick = ev => {
+    ev.stopPropagation();
+    t.status = t.status === 3 ? 0 : 3; t.updatedAt = now(); save(); render();
+    toast(t.status === 3 ? '已完成' : '已恢复');
+  };
+  it.onclick = () => openTask(t);
+  return it;
+}
+function dueLabel(ms) {
+  const t0 = D.sod(now());
+  if (!ms) return '未设截止';
+  if (ms < now()) return D.md(ms) + ' ' + D.hm(ms) + '（已过）';
+  if (ms < D.addDay(t0, 1)) return '今天 ' + D.hm(ms);
+  if (ms < D.addDay(t0, 2)) return '明天 ' + D.hm(ms);
+  const dd = Math.ceil((D.sod(ms) - t0) / 864e5);
+  return dd + ' 天后 ' + D.hm(ms);
+}
+function openTask(t) {
+  const isNew = !t;
+  const v = t || { id: uid(), title: '', project: '', due: now() + 864e5, status: 0, note: '', created: now(), type: 0, priority: 1 };
+  let type = TASK_TYPES[v.type || 0], prio = PRIO[v.priority || 1], status = STATUS[v.status || 0];
+  const m = modal(isNew ? '新建任务' : '编辑任务', `
+    <label>任务内容</label><input id="f_title" value="${esc(v.title)}" placeholder="写点具体的事">
+    <label>分类</label><div class="chips" id="f_type">${TASK_TYPES.map(c => `<button class="chip ${c === type ? 'on' : ''}" data-v="${c}">${c}</button>`).join('')}</div>
+    <label>优先级</label><div class="chips" id="f_prio">${PRIO.map(c => `<button class="chip ${c === prio ? 'on' : ''}" data-v="${c}">${c}</button>`).join('')}</div>
+    ${isNew ? '' : `<label>状态</label><div class="chips" id="f_status">${STATUS.map(c => `<button class="chip ${c === status ? 'on' : ''}" data-v="${c}">${c}</button>`).join('')}</div>`}
+    <label>截止时间</label><input id="f_due" type="datetime-local" value="${D.input(v.due)}">
+    <label>项目 / 来源</label><input id="f_proj" value="${esc(v.project || '')}" placeholder="选填，比如 客户名 / 家里">
+    <label>备注</label><textarea id="f_note" placeholder="选填">${esc(v.note || '')}</textarea>`,
+    { del: !isNew, onOpen: () => {
+      const bind = (id, set) => {
+        $(id).onclick = ev => {
+          const b = ev.target.closest('.chip'); if (!b) return;
+          set(b.dataset.v);
+          [...$(id).children].forEach(x => x.classList.toggle('on', x === b));
+        };
+      };
+      bind('#f_type', x => type = x); bind('#f_prio', x => prio = x);
+      if (!isNew) bind('#f_status', x => status = x);
+    }, onOk: () => {
+      const title = $('#f_title').value.trim();
+      if (!title) { toast('写点内容'); return false; }
+      v.title = title; v.type = TASK_TYPES.indexOf(type); v.priority = PRIO.indexOf(prio);
+      v.due = D.fromInput($('#f_due').value);
+      v.project = $('#f_proj').value.trim(); v.note = $('#f_note').value.trim();
+      if (!isNew) v.status = STATUS.indexOf(status);
+      v.updatedAt = now();
+      if (isNew) db.tasks.push(v);
+      save(); m.close(); render(); toast(isNew ? '已添加' : '已保存');
+    }, onDel: () => { v.deleted = true; v.updatedAt = now(); save(); m.close(); render(); toast('已删除'); } });
+  setTimeout(() => $('#f_title').focus(), 50);
+}
+function openImport() {
+  openSettingsImport();
+}
+
+/* ================= 弹窗 ================= */
+function modal(title, bodyHTML, opt = {}) {
+  const mask = el('div', 'mask');
+  const dlg = el('div', 'dlg');
+  dlg.innerHTML = `<h3>${title}</h3><div class="body">${bodyHTML}</div>
+    <div class="acts">${opt.del ? '<button class="del">删除</button>' : ''}
+      <button class="no">取消</button><button class="ok">保存</button></div>`;
+  mask.appendChild(dlg);
+  $('#modalRoot').appendChild(mask);
+  const close = () => mask.remove();
+  mask.onclick = e => { if (e.target === mask) close(); };
+  $('.no', dlg).onclick = close;
+  $('.ok', dlg).onclick = () => { const r = opt.onOk && opt.onOk(); if (r !== false) close(); };
+  if (opt.del) $('.del', dlg).onclick = opt.onDel;
+  if (opt.onOpen) opt.onOpen();
+  const onKey = e => {
+    if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); }
+  };
+  document.addEventListener('keydown', onKey);
+  return { close, el: dlg };
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* ================= 设置 / 同步 / 导入导出 ================= */
+function openSettings() {
+  const m = modal('设置 · 多端同步', `
+    <div class="mut" style="line-height:1.7">把数据存在你自己的 GitHub 私有仓库里：手机和电脑各改各的，同步时按「谁后改谁赢」合并，两边都能单独用。</div>
+    <label>仓库（owner/repo）</label><input id="c_repo" value="${esc(cfg.repo || '')}" placeholder="yourname/yu-data">
+    <label>文件路径</label><input id="c_path" value="${esc(cfg.path || 'yu-data.json')}" placeholder="yu-data.json">
+    <label>分支</label><input id="c_branch" value="${esc(cfg.branch || 'main')}" placeholder="main">
+    <label>访问令牌（只需这个仓库的内容读写权限）</label><input id="c_token" type="password" value="${esc(cfg.token || '')}" placeholder="github_pat_... 或 ghp_...">
+    <label style="display:flex;align-items:center;gap:8px;margin-top:16px">
+      <input type="checkbox" id="c_auto" style="width:auto" ${cfg.auto === false ? '' : 'checked'}> <span>改动后自动同步</span></label>
+    <div class="acts" style="margin-top:18px">
+      <button class="no" id="c_export">导出 JSON</button>
+      <button class="no" id="c_import">导入 JSON</button>
+    </div>    <div class="acts" style="margin-top:10px">
+      <button class="no" id="c_now">立即同步</button>
+    </div>`,
+    { onOk: () => {
+      cfg.repo = $('#c_repo').value.trim();
+      cfg.path = $('#c_path').value.trim() || 'yu-data.json';
+      cfg.branch = $('#c_branch').value.trim() || 'main';
+      cfg.token = $('#c_token').value.trim();
+      cfg.auto = $('#c_auto').checked;
+      saveCfg(); setSync('idle', '本地'); toast('已保存'); syncNow(true);
+    } });
+  $('#c_export', m.el).onclick = () => {
+    const blob = new Blob([JSON.stringify(cleanForPush(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '屿-备份-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+  };
+  $('#c_import', m.el).onclick = () => {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.onchange = () => {
+      const f = inp.files[0]; if (!f) return;
+      const fr = new FileReader();
+      fr.onload = () => {
+        try {
+          const j = JSON.parse(fr.result);
+          mergeDB(j); save(); render(); toast('已导入，正在同步');
+        } catch (e) { toast('文件读不了'); }
+      };
+      fr.readAsText(f);
+    };
+    inp.click();
+  };
+  $('#c_now', m.el).onclick = () => { syncNow(true); };
+}
+function openSettingsImport() {
+  const m = modal('粘贴导入任务', `
+    <div class="mut">每行一条，或按「任务：/ 项目：/ 类型：/ 截止：/ 备注：」分组粘贴，可一次贴多条。</div>
+    <textarea id="i_txt" style="min-height:150px;margin-top:12px" placeholder="任务：给张总剪一条产品片
+类型：工作
+截止：2026-12-25 14:00
+项目：张总
+
+取快递
+缴费"></textarea>`,
+    { onOk: () => {
+      const txt = $('#i_txt').value.trim();
+      if (!txt) return false;
+      const n = parseImport(txt);
+      toast('导入 ' + n + ' 条'); render();
+    } });
+  setTimeout(() => $('#i_txt').focus(), 50);
+}
+function parseImport(txt) {
+  const blocks = txt.split(/\n\s*\n/).filter(b => b.trim());
+  let count = 0;
+  const lines = txt.split('\n');
+  const kw = /^(任务|标题|项目|类型|分类|截止|时间|备注|优先级)[:：]\s*(.*)$/;
+  const looksStructured = lines.some(l => kw.test(l.trim()));
+  if (looksStructured) {
+    let cur = {};
+    const flush = () => {
+      if (cur.title) {
+        db.tasks.push({
+          id: uid(), title: cur.title, project: cur.project || '', due: cur.due || now() + 864e5,
+          status: 0, note: cur.note || '', created: now(),
+          type: TASK_TYPES.indexOf(cur.type || guessType(cur.title)),
+          priority: Math.max(0, PRIO.indexOf(cur.priority || '中')), updatedAt: now()
+        });
+        count++;
+      }
+      cur = {};
+    };
+    lines.forEach(raw => {
+      const line = raw.trim(); if (!line) return;
+      const mm = line.match(kw);
+      if (mm) {
+        const k = mm[1], v = mm[2].trim();
+        if (k === '任务' || k === '标题') { if (cur.title) flush(); cur.title = v; }
+        else if (k === '项目') cur.project = v;
+        else if (k === '类型' || k === '分类') cur.type = TASK_TYPES.includes(v) ? v : guessType(v);
+        else if (k === '截止' || k === '时间') cur.due = v ? new Date(v.replace(/\//g, '-')).getTime() : null;
+        else if (k === '备注') cur.note = v;
+        else if (k === '优先级') cur.priority = PRIO.includes(v) ? v : '中';
+      } else if (/^[-*·]\s*/.test(line)) {
+        if (cur.title) flush();
+        cur.title = line.replace(/^[-*·]\s*/, '');
+      }
+    });
+    flush();
+  } else {
+    lines.map(l => l.trim()).filter(Boolean).forEach(l => {
+      db.tasks.push({
+        id: uid(), title: l.replace(/^[-*·]\s*/, ''), project: '', due: now() + 864e5, status: 0,
+        note: '', created: now(), type: TASK_TYPES.indexOf(guessType(l)), priority: 1, updatedAt: now()
+      });
+      count++;
+    });
+  }
+  save();
+  return count;
+}
+
+/* ================= 事件绑定 ================= */
+document.querySelectorAll('nav button').forEach(b => {
+  b.onclick = () => {
+    tab = b.dataset.tab;
+    document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+    render();
+  };
+});
+$('#syncBtn').onclick = () => {
+  if (!cfg.repo || !cfg.token) openSettings();
+  else syncNow(true);
+};
+
+/* 快捷键：1-4 切页，n 新建 */
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea')) return;
+  const map = { '1': 'schedule', '2': 'money', '3': 'stat', '4': 'task' };
+  if (map[e.key]) { tab = map[e.key]; document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.tab === tab)); render(); }
+});
+
+/* 演示数据（仅 ?demo=1 且本地为空时灌一次，用于预览效果） */
+if (location.search.includes('demo=1') && !localStorage.getItem('yu.demo') && !db.events.length && !db.spends.length && !db.tasks.length) {
+  localStorage.setItem('yu.demo', '1');
+  const t0 = D.sod(now()), H = 3600e3;
+  const mk = (h, m) => t0 + h * H + (m || 0) * 60e3;
+  db.events = [
+    { id: uid(), title: '项目周会', time: mk(9, 20), note: '同步这周排期', done: 0, updatedAt: now() },
+    { id: uid(), title: '把张总那条产品片交过去', time: mk(14, 20), note: '竖版 9:16，30 秒', done: 0, updatedAt: now() },
+    { id: uid(), title: '体检', time: mk(7, 30), note: '早上空腹，带身份证', done: 1, updatedAt: now() },
+    { id: uid(), title: '给客户回方案', time: mk(2, 15), note: '', done: 1, updatedAt: now() },
+    { id: uid(), title: '同学聚会', time: D.addDay(t0, 2) + 19 * H, note: '老地方', done: 0, updatedAt: now() }
+  ];
+  const sp = (d, hh, amt, mer, cat) => ({ id: uid(), amount: amt, merchant: mer, category: cat, time: d + hh * H, source: 'web', note: '', updatedAt: now() });
+  db.spends = [
+    sp(t0, 8, 18, '瑞幸咖啡', '餐饮'), sp(t0, 12, 32, '楼下小馆', '餐饮'), sp(t0, 15, 23.8, '顺丰快递', '办公杂费'),
+    sp(D.addDay(t0, -1), 10, 899, '京东 · 移动硬盘', '设备器材'), sp(D.addDay(t0, -1), 19, 68, '滴滴出行', '交通'),
+    sp(D.addDay(t0, -2), 13, 520, '客户餐叙', '客户招待'), sp(D.addDay(t0, -3), 11, 199, '字体授权', '素材版权'),
+    sp(D.addDay(t0, -4), 9, 26, '地铁', '交通'), sp(D.addDay(t0, -5), 20, 1288, 'Adobe 订阅 + 素材', '办公杂费'),
+    sp(D.addDay(t0, -9), 18, 335, '烧烤', '餐饮'),
+    sp(D.addDay(t0, -40), 12, 260, '打印物料', '办公杂费'), sp(D.addDay(t0, -70), 16, 1499, '索尼镜头', '设备器材')
+  ];
+  const tk = (title, due, status, type, prio, proj) => ({ id: uid(), title, project: proj || '', due, status, note: '', created: now(), type, priority: prio, updatedAt: now() });
+  db.tasks = [
+    tk('改完脚本 v3', mk(9, 20), 0, 0, 0, '老客户'),
+    tk('给张总剪一条产品片', mk(14, 20), 1, 0, 0, '新品牌发布'),
+    tk('提交 12 月工作复盘', D.addDay(t0, 1) + 18 * H, 0, 0, 1, ''),
+    tk('取快递', mk(20, 20), 0, 1, 1, '两个纸箱'),
+    tk('学 AE 表达式', D.addDay(t0, 2) + 21 * H, 0, 2, 2, '第三课'),
+    tk('整理素材硬盘', D.addDay(t0, 4) + 10 * H, 0, 0, 2, '归档 2025'),
+    tk('退掉不合适的衣服', D.addDay(t0, -1), 3, 1, 1, ''),
+    tk('健身房办卡', D.addDay(t0, 6) + 19 * H, 3, 1, 2, '')
+  ];
+  localStorage.setItem(store.key, JSON.stringify(db));
+}
+
+render();
+if (cfg.repo && cfg.token) { setSync('busy', '同步中'); syncNow(false); }
+else setSync('idle', '本地');
+setInterval(() => { if (cfg.repo && cfg.token && cfg.auto !== false) syncNow(false); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && cfg.repo && cfg.token) syncNow(false); });
+</script>
+</body>
+</html>
