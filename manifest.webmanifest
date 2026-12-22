@@ -1,0 +1,17 @@
+{
+  "name": "屿",
+  "short_name": "屿",
+  "description": "日程 · 记账 · 统计 · 任务",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0E12",
+  "theme_color": "#0B0E12",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
