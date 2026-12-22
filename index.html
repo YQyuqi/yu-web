@@ -783,11 +783,7 @@ function openSettings() {
       <button class="no" id="c_now">立即同步</button>
     </div>`,
     { onOk: () => {
-      cfg.repo = $('#c_repo').value.trim();
-      cfg.path = $('#c_path').value.trim() || 'yu-data.json';
-      cfg.branch = $('#c_branch').value.trim() || 'main';
-      cfg.token = $('#c_token').value.trim();
-      cfg.auto = $('#c_auto').checked;
+      applyCfg();
       saveCfg(); setSync('idle', '本地'); toast('已保存'); syncNow(true);
     } });
   $('#c_export', m.el).onclick = () => {
@@ -813,7 +809,16 @@ function openSettings() {
     };
     inp.click();
   };
-  $('#c_now', m.el).onclick = () => { syncNow(true); };
+  $('#c_now', m.el).onclick = () => { applyCfg(); saveCfg(); syncNow(true); };
+}
+function applyCfg() {
+  const v = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  cfg.repo = v('c_repo');
+  cfg.path = v('c_path') || 'yu-data.json';
+  cfg.branch = v('c_branch') || 'main';
+  cfg.token = v('c_token');
+  const a = document.getElementById('c_auto');
+  cfg.auto = a ? a.checked : true;
 }
 function openSettingsImport() {
   const m = modal('粘贴导入任务', `
